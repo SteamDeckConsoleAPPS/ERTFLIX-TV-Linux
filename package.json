@@ -1,0 +1,23 @@
+{
+  "name": "ertflix-tv-linux",
+  "version": "0.1.0-preview.1",
+  "private": true,
+  "license": "MIT",
+  "description": "Independent Linux host for the original ERTFLIX TV catalog interface",
+  "main": "src/host/main.cjs",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SteamDeckConsoleAPPS/ERTFLIX-TV-Linux.git"
+  },
+  "scripts": {
+    "start": "node scripts/run.cjs",
+    "check": "node src/host/main.cjs --check",
+    "test": "node --test test/*.test.cjs"
+  },
+  "devDependencies": {
+    "electron": "44.8.0"
+  }
+}

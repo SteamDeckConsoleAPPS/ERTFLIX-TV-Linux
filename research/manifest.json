@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "ERTFLIX TV",
-  "checkpoint": "offline-package-research",
+  "checkpoint": "original-tv-catalog-ui-preview",
   "package": {
     "artifact": "ertflix-stv-original.ipk",
     "bytes": 193778,
@@ -28,9 +28,10 @@
     "outerElfFiles": 0
   },
   "confirmed": [
-    "Small TV web package. The protected entry prevents confirmation of the original hosted frontend URL; its small size alone is not proof of a redirect.",
-    "The exact retained package SHA256 matches the earlier source-bound audit.",
-    "No app was executed; no TV, account, media license or key service was contacted in this checkpoint."
+    "Retained package metadata and original artifact SHA256 are unchanged.",
+    "A normal owner-authorized application-file read identified the original public TV entry.",
+    "An isolated Linux runtime displayed the original Greek catalog home with sandbox enabled.",
+    "An asynchronous failure-only service bridge was sufficient for this startup observation; no successful TV service or DRM capability was fabricated."
   ],
   "rea": {
     "archiveRoute": "Previous exact-artifact open_binary attempt retained and hash-bound.",
@@ -42,17 +43,29 @@
   "ghidra": {
     "status": "not-applicable-to-observed-outer-files",
     "reason": "No native ELF header observed in this web package; protected JavaScript is not a native Ghidra target.",
-    "coverage": "Package layer only; no protected source recovery."
+    "coverage": "Observed package layer has no native ELF; subsequent UI startup evidence comes from JavaScript runtime observation."
   },
   "limits": [
-    "No protected HTML/JavaScript was decrypted or executed.",
-    "Original UI, login, account persistence and video playback remain unverified.",
-    "Package protection is distinct from media DRM.",
-    "No claim of a complete port or a current latest store version."
+    "Original catalog home observed; complete menus and physical controller behavior remain unverified.",
+    "No account login, persistence or video playback result is claimed.",
+    "No physical Steam Deck test.",
+    "Application-file protection is distinct from media DRM.",
+    "Retained package is not claimed to be the latest release."
   ],
-  "nextAction": "Review an owner-authorized plaintext bootstrap or frontend artifact, then map actual platform calls and remote origin boundaries before any runtime or playback test.",
+  "nextAction": "Validate original menus, then account/player behavior in separate controlled trials; package only after recording those results.",
   "privateEvidenceDirectory": "build/research",
   "proprietaryCodeIncluded": false,
   "createdAtUtc": "2026-12-02T22:14:36.327879+00:00",
-  "versionBoundary": "Retained 3.0.1 differs from user-provided 3.0.3 store screenshot; no update fetched in this offline checkpoint."
+  "versionBoundary": "Retained 3.0.1 differs from user-provided 3.0.3 store screenshot; no update fetched in this offline checkpoint.",
+  "runtime": {
+    "entry": "https://website.ertflix.opentv.com/lg/index.html",
+    "electronVersion": "44.8.0",
+    "evidenceId": "ev_45ffb2ab7460b74bbf44803b14cad552935c63daf24f9705da340f17e7d472ee",
+    "baselineCallerEvidenceId": "ev_28da5931f1bab63f1d473130b675555be4c7e6abf56ff03b2344bfd8591b80ef",
+    "screenshotSha256": "32eb5cc9bd1546b40f6aad728ac66f4b9a7c8faed4af7924191bb565d184d62f",
+    "accountActionsPerformed": false,
+    "playbackAttempted": false,
+    "sandbox": true,
+    "userAgentOverride": false
+  }
 }
