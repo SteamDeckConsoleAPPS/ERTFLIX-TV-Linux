@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "app": "ERTFLIX TV",
+  "checkpoint": "offline-package-research",
+  "package": {
+    "artifact": "ertflix-stv-original.ipk",
+    "bytes": 193778,
+    "sha256": "239c9db2f2f3b8adb5cd4d8f9e7713b3d3295b81dc5a1fb22e48d06540956ac0",
+    "control": {
+      "Package": "ertflix",
+      "Version": "3.0.1",
+      "Section": "misc",
+      "Architecture": "all"
+    },
+    "apps": [
+      {
+        "id": "ertflix",
+        "title": "ERTFLIX STV",
+        "version": "3.0.1",
+        "type": "web",
+        "main": "index.html",
+        "vendor": "Ertflix",
+        "resolution": "1920x1080"
+      }
+    ],
+    "regularFiles": 16,
+    "ncgMarkedFiles": 3,
+    "outerElfFiles": 0
+  },
+  "confirmed": [
+    "Small TV web package. The protected entry prevents confirmation of the original hosted frontend URL; its small size alone is not proof of a redirect.",
+    "The exact retained package SHA256 matches the earlier source-bound audit.",
+    "No app was executed; no TV, account, media license or key service was contacted in this checkpoint."
+  ],
+  "rea": {
+    "archiveRoute": "Previous exact-artifact open_binary attempt retained and hash-bound.",
+    "result": "IPK/ar rejected by the REA archive provider; no successful REA application graph is claimed.",
+    "retainedResponseSha256": "f4b8d4a2e9a4d123830197c22fda28614ed114483fda0e76aca9151118ee3c64",
+    "evidenceId": null,
+    "fallback": "Our bounded standard-library ar/gzip/tar inventory, reproduced offline on the same bytes."
+  },
+  "ghidra": {
+    "status": "not-applicable-to-observed-outer-files",
+    "reason": "No native ELF header observed in this web package; protected JavaScript is not a native Ghidra target.",
+    "coverage": "Package layer only; no protected source recovery."
+  },
+  "limits": [
+    "No protected HTML/JavaScript was decrypted or executed.",
+    "Original UI, login, account persistence and video playback remain unverified.",
+    "Package protection is distinct from media DRM.",
+    "No claim of a complete port or a current latest store version."
+  ],
+  "nextAction": "Review an owner-authorized plaintext bootstrap or frontend artifact, then map actual platform calls and remote origin boundaries before any runtime or playback test.",
+  "privateEvidenceDirectory": "build/research",
+  "proprietaryCodeIncluded": false,
+  "createdAtUtc": "2026-12-02T22:14:36.327879+00:00",
+  "versionBoundary": "Retained 3.0.1 differs from user-provided 3.0.3 store screenshot; no update fetched in this offline checkpoint."
+}
