@@ -8,12 +8,19 @@ function trustedNavigation(value){
     return u.origin===new URL(config.entry).origin&&u.pathname.startsWith('/lg/');
   }catch{return false;}
 }
-function allowedSubresource(value){
-  if(trustedResource(value))return true;
+function licenseResource(value,method){
+  try{const u=new URL(value);return ['POST','OPTIONS'].includes(method)&&u.protocol==='https:'&&u.origin==='https://ertp8gz3.anycast.nagra.com'&&u.pathname==='/ERTP8GZ3/wvls/contentlicenseservice/v1/licenses'&&!u.username&&!u.password&&!u.port&&!u.search&&!u.hash;}catch{return false;}
+}
+function clockResource(value,method){
+  try{const u=new URL(value);return method==='GET'&&u.protocol==='https:'&&u.origin==='https://time.akamai.com'&&u.pathname==='/'&&!u.username&&!u.password&&!u.port;}catch{return false;}
+}
+function allowedSubresource(value,method='GET',type='other',delivery=null){
+  if(trustedResource(value))return !(type==='media'&&new URL(value).hostname.endsWith('privacy-center.org'));
   if(typeof value!=='string')return false;
   if(value.startsWith('data:'))return true;
   if(value.startsWith('blob:'))return trustedResource(value.slice(5));
-  return false;
+  if(licenseResource(value,method)||clockResource(value,method))return true;
+  return Boolean(delivery&&delivery.allows(value,method,type));
 }
 function frontendUserAgent(actual){
   if(typeof actual!=='string'||!actual.length||/[\r\n\0]/.test(actual))throw new Error('USER_AGENT_INVALID');
@@ -27,4 +34,4 @@ function logicalViewport(width,height){
 function initialSize(width,height){return{width:Math.max(320,Math.min(1280,width-32)),height:Math.max(180,Math.min(720,height-48))};}
 function captureDelay(args){const option=args.find(value=>value.startsWith('--capture-after-ms='));if(!option)return null;const n=Number(option.slice('--capture-after-ms='.length));if(!Number.isInteger(n)||n<1000||n>120000)throw new Error('CAPTURE_ARGUMENT_INVALID');return n;}
 function buildPreload(template,installer,enabled,bridgeInstaller){if(typeof bridgeInstaller!=='function')throw new Error('BRIDGE_INSTALLER_REQUIRED');return template.replace('/*__INSTALL_INPUT__*/null','('+installer.toString()+')').replace('/*__ENABLED__*/false',enabled===true?'true':'false').replace('/*__INSTALL_BRIDGE__*/null','('+bridgeInstaller.toString()+')');}
-module.exports={trustedResource,trustedNavigation,allowedSubresource,frontendUserAgent,logicalViewport,initialSize,captureDelay,buildPreload};
+module.exports={trustedResource,trustedNavigation,licenseResource,clockResource,allowedSubresource,frontendUserAgent,logicalViewport,initialSize,captureDelay,buildPreload};

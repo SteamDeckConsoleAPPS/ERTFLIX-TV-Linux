@@ -1,7 +1,7 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "app": "ERTFLIX TV",
-  "checkpoint": "original-tv-catalog-ui-preview",
+  "checkpoint": "original-tv-playback-and-universal-delivery-preview",
   "package": {
     "artifact": "ertflix-stv-original.ipk",
     "bytes": 193778,
@@ -30,15 +30,23 @@
   "confirmed": [
     "Retained package metadata and original artifact SHA256 are unchanged.",
     "A normal owner-authorized application-file read identified the original public TV entry.",
-    "An isolated Linux runtime displayed the original Greek catalog home with sandbox enabled.",
-    "An asynchronous failure-only service bridge was sufficient for this startup observation; no successful TV service or DRM capability was fabricated."
+    "The original Greek catalog and title-selection UI displayed in sandboxed Linux hosts.",
+    "The user confirmed picture and sound for Thalasses mas Chorisan S1 E1 and Tzamaika in the first playback candidate; numeric samples recorded AVC/AAC and 1920x1080 video.",
+    "The second playback candidate completed a separate original-UI episode test at 1920x1080 with the numbered ERT delivery policy and native HTTP redirects, without a per-title origin list.",
+    "The second candidate was loaded in the user window and the user confirmed playback after deployment.",
+    "The failure-only compatibility bridge supplies no successful TV service, TV identity or hardware/DRM capabilities."
   ],
   "rea": {
     "archiveRoute": "Previous exact-artifact open_binary attempt retained and hash-bound.",
-    "result": "IPK/ar rejected by the REA archive provider; no successful REA application graph is claimed.",
+    "result": "IPK/ar rejected by the REA archive provider; no successful archive/application inventory graph is claimed for that archive attempt.",
     "retainedResponseSha256": "f4b8d4a2e9a4d123830197c22fda28614ed114483fda0e76aca9151118ee3c64",
     "evidenceId": null,
-    "fallback": "Our bounded standard-library ar/gzip/tar inventory, reproduced offline on the same bytes."
+    "fallback": "Our bounded standard-library ar/gzip/tar inventory, reproduced offline on the same bytes.",
+    "javascriptPlayerAnalysis": {
+      "parentEvidenceId": "ev_442d513907e63965bd6237cab38ed5334e8e5a2cac4515803496db3106cc4f08",
+      "summaryEvidenceId": "ev_ca18d244c198b9efe04cd6293a7b30dcd1368a05cae8cfc12b8ae58358d0ee56",
+      "scope": "Static partial graph of the original public ArxPlayerShaka wrapper; distinct from the archive-provider rejection and from subsequent playback observations."
+    }
   },
   "ghidra": {
     "status": "not-applicable-to-observed-outer-files",
@@ -46,18 +54,21 @@
     "coverage": "Observed package layer has no native ELF; subsequent UI startup evidence comes from JavaScript runtime observation."
   },
   "limits": [
-    "Original catalog home observed; complete menus and physical controller behavior remain unverified.",
-    "No account login, persistence or video playback result is claimed.",
-    "No physical Steam Deck test.",
+    "The catalog has not been enumerated or tested title by title; observed titles and exact scopes are recorded separately.",
+    "Original menu/controller coverage, account sign-in/persistence, live channels, subtitle controls and physical Steam Deck playback remain unverified.",
+    "Recorded player results belong to the digest-identified research candidates and are not an installation or package-reproducibility certification of every source build.",
+    "Actual native redirects observed in the isolated second-candidate trial were canonical/pool matches; authorization of a previously unknown redirect origin was exercised by unit tests.",
+    "Successful NAGRA license transport and create/setMediaKeys were recorded in the user window, but the observer classified that key-system family as other. This is not a claim that every protected title or DRM configuration works.",
     "Application-file protection is distinct from media DRM.",
-    "Retained package is not claimed to be the latest release."
+    "The retained package is not claimed to be the latest release."
   ],
-  "nextAction": "Validate original menus, then account/player behavior in separate controlled trials; package only after recording those results.",
+  "nextAction": "Replay the portable source host, validate a physical Steam Deck and live channels, then package a preview with those installation and runtime results recorded.",
   "privateEvidenceDirectory": "build/research",
   "proprietaryCodeIncluded": false,
   "createdAtUtc": "2026-12-02T22:14:36.327879+00:00",
   "versionBoundary": "Retained 3.0.1 differs from user-provided 3.0.3 store screenshot; no update fetched in this offline checkpoint.",
-  "runtime": {
+  "observedDate": "2026-12-03",
+  "initialStartupObservation": {
     "entry": "https://website.ertflix.opentv.com/lg/index.html",
     "electronVersion": "44.8.0",
     "evidenceId": "ev_45ffb2ab7460b74bbf44803b14cad552935c63daf24f9705da340f17e7d472ee",
@@ -67,5 +78,16 @@
     "playbackAttempted": false,
     "sandbox": true,
     "userAgentOverride": false
+  },
+  "playbackEvidence": "playback-2026-12-03.json",
+  "runtime": {
+    "distribution": "Electron for Content Streaming",
+    "distributionTag": "44.10.1+wvcus",
+    "electronVersion": "44.10.1",
+    "chromiumVersion": "152.0.7977.169",
+    "sandbox": true,
+    "userAgentOverride": false,
+    "originalFrontendModified": false,
+    "recordedRuntimeExecutableSha256": "686b2967ee133d0de96729168a7bc2a15f45b0ea7ba63146c8484910799550f3"
   }
 }

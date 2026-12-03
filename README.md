@@ -1,35 +1,41 @@
 # ERTFLIX TV for Linux
 
-The original ERTFLIX television interface in a controller-friendly Linux window, with fullscreen support for console-style setups and a Steam Deck development target.
+The original ERTFLIX television interface on Linux, with fullscreen viewing, controller navigation and a Steam Deck development target.
 
-**0.1.0 preview — catalog UI only.** The original Greek home screen has loaded successfully in a sandboxed Linux host. Video playback is currently blocked and muted; sign-in, playback and physical Steam Deck operation have not been validated.
+**Playback preview · 0.1.0-preview.2.** Picture and sound have been confirmed for *Θάλασσες μας Χώρισαν* (season 1, episode 1) and *Τζαμάικα*. The checked research host delivered 1920 × 1080 AVC/AAC video. The portable source now includes the playback runtime and delivery policy used for those results; its integration has passed automated checks, while a fresh source-install playback replay and physical Steam Deck testing remain pending.
 
-[Ελληνικά](README.el.md) · [Technical findings](docs/FINDINGS.md) · [Evidence manifest](research/manifest.json)
+[Ελληνικά](README.el.md) · [Findings and limitations](docs/FINDINGS.md) · [Playback evidence](research/playback-2026-12-03.json)
 
-![Original ERTFLIX television home displayed on Linux](docs/screenshots/ertflix-tv-home.png)
+![The original ERTFLIX TV home displayed on Linux](docs/screenshots/ertflix-tv-home.png)
 
-## What is included
+## Features
 
-- The service supplies its original TV interface over HTTPS; no recovered application source or IPK is bundled.
-- A small asynchronous compatibility bridge lets unsupported TV-service requests fail without blocking the application's initial dependency setup. It reports no successful TV services, hardware identity or DRM capabilities.
-- Sandboxed, isolated renderer; scoped network/navigation rules; blocked popups and downloads.
-- Persistent application-specific storage, independent of other browser profiles.
-- A 1280 × 720 logical layout that scales within desktop windows and 16:10 displays.
-- Keyboard, mouse and standard controller input support. Controller focus pauses when the window is hidden or unfocused.
+- **Original TV interface:** the UI and catalog load from ERTFLIX over HTTPS and can receive service-side updates.
+- **Working playback integration:** the original HTML5/Shaka player runs with a pinned CastLabs Electron runtime and official Widevine component registration.
+- **Automatic delivery routing:** the host recognizes the ERT delivery pool and follows media redirects within its isolated session. Films do not need individual server entries.
+- **Console controls:** D-pad or left stick navigation, A to select, B to return where supported, and fullscreen startup in Steam Gaming Mode.
+- **Desktop layout:** keyboard and mouse support, a scalable 1280 × 720 logical interface, and fullscreen switching.
+- **Private local storage:** an application-specific profile, enabled Chromium sandbox, isolated renderer, and restricted navigation, popups and downloads.
+- **Resilient diagnostics:** failed diagnostic writes do not need to terminate playback; network diagnostics exclude authentication payloads and signed query values.
 
-The screenshot is an actual guest-session capture, not a reconstruction. The hosted catalog and interface can change independently of this project.
+The compatibility bridge handles unavailable television services asynchronously. It does not provide a television identity or claim hardware DRM capabilities. Provider application code, television packages, runtimes, CDMs and account data are not bundled in this repository.
 
 ## Run from source
 
-Requires Linux x86_64, Node.js 22.12 or later, npm and an X11/Xwayland or Wayland graphical session with Electron's system libraries. The pinned development runtime is Electron 44.8.0. Chromium's sandbox remains enabled.
+Requirements: Linux x86_64, Node.js 22.12 or later, npm, Git, an X11/Xwayland or Wayland session, and the system libraries required by Electron.
 
 ```sh
 npm ci
 npm start
+# Optional console-style startup:
 npm start -- --fullscreen
 ```
 
-Steam Gaming Mode markers enable fullscreen startup automatically. There is no AppImage release yet, and operation on a physical Steam Deck remains untested. Do not disable the sandbox to work around startup failures.
+The start script prepares the pinned **CastLabs Electron 44.10.1+wvcus** runtime. First playback startup also prepares the official Widevine component and may restart the host once to register it. These downloads require a network connection.
+
+Chromium's sandbox stays enabled. If a distribution restricts unprivileged user namespaces, its installation must provide a compatible sandbox helper through `CHROME_DEVEL_SANDBOX`; the application does not modify system permissions or disable the sandbox.
+
+There is no AppImage release for this playback preview yet. The Steam Deck is a development target; this ERTFLIX build has not been verified on a physical Deck.
 
 ## Controls
 
@@ -37,16 +43,16 @@ Steam Gaming Mode markers enable fullscreen startup automatically. There is no A
 | --- | --- |
 | D-pad / left stick | Arrow navigation |
 | A | Enter / select |
-| B | Escape / back, where supported by the original page |
+| B | Escape / back, where supported |
 | F11 | Toggle fullscreen |
 | F5 | Reload the original interface |
 | `--native-input` | Disable the added controller mapping |
 
-Privacy choices remain on the original ERTFLIX consent screen for the user to select. The application does not make consent or account choices automatically.
+Privacy and account choices stay on the original service screens. The host does not make them automatically.
 
-Local profile data is stored in `$XDG_CONFIG_HOME/ertflix-tv-linux`, or `~/.config/ertflix-tv-linux` by default. No credentials, account sessions, TV identity or licenses are included in this repository.
+Local data is stored in `$XDG_CONFIG_HOME/ertflix-tv-linux`, or `~/.config/ertflix-tv-linux` by default. Each installation creates its own profile.
 
-## Validation and next steps
+## Validation
 
 ```sh
 npm test
@@ -54,10 +60,12 @@ npm run check
 python3 -m unittest discover -s tools -p 'test_*.py'
 ```
 
-The checks cover the renderer boundaries, private storage, logical viewport, controller lifecycle and asynchronous failure-only bridge. The headless check does not contact the service or create a profile. Separate runtime evidence confirms the original catalog home; it does not establish a working player.
+The portable source has **54 passing Node tests** covering host boundaries, controller lifecycle, layout, runtime checks, component readiness, delivery routing and redirect limits. The offline source check does not contact ERTFLIX or establish playback readiness.
 
-Next: validate original menu navigation, then sign-in and the actual player requirements in separate controlled tests; test a physical Steam Deck; package a preview after those results are recorded. Protected playback, codecs, resolution, subtitles and account persistence remain open work.
+Separate runtime observations and user confirmations establish the named playback results above. They do not establish that every catalog title, protected format, subtitle configuration or live channel works. The [evidence record](research/playback-2026-12-03.json) distinguishes source tests, isolated playback tests and user confirmations.
+
+Next: replay playback from a clean portable installation, validate physical Steam Deck controls, test live channels and subtitles, then package a downloadable preview.
 
 ## Credits and license
 
-Our host, tooling and documentation use the [MIT license](LICENSE). ERTFLIX and the remotely supplied interface and content belong to their respective rightsholders. This is an independent interoperability project, not an official ERT application.
+The host, tooling and documentation use the [MIT license](LICENSE). ERTFLIX, the remotely supplied interface and its content belong to their respective rightsholders. This is an independent interoperability project, not an official ERT application.

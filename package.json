@@ -1,9 +1,9 @@
 {
   "name": "ertflix-tv-linux",
-  "version": "0.1.0-preview.1",
+  "version": "0.1.0-preview.2",
   "private": true,
   "license": "MIT",
-  "description": "Independent Linux host for the original ERTFLIX TV catalog interface",
+  "description": "Independent Linux host for the original ERTFLIX TV interface and media playback",
   "main": "src/host/main.cjs",
   "engines": {
     "node": ">=22.12"
@@ -15,9 +15,10 @@
   "scripts": {
     "start": "node scripts/run.cjs",
     "check": "node src/host/main.cjs --check",
-    "test": "node --test test/*.test.cjs"
+    "test": "node --test test/*.test.cjs",
+    "prestart": "install-electron"
   },
   "devDependencies": {
-    "electron": "44.8.0"
+    "electron": "git+https://github.com/castlabs/electron-releases.git#v44.10.1+wvcus"
   }
 }

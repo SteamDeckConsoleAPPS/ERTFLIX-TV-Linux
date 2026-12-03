@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 1,
+  "observedDate": "2026-12-03",
+  "scope": "Public, account-data-free summary of original-interface Linux playback research; not a raw trace or release-readiness certification.",
+  "runtime": {
+    "distribution": "Electron for Content Streaming",
+    "distributionTag": "44.10.1+wvcus",
+    "electronVersion": "44.10.1",
+    "chromiumVersion": "152.0.7977.169",
+    "sandbox": true,
+    "userAgentOverride": false,
+    "originalFrontendModified": false,
+    "recordedRuntimeExecutableSha256": "686b2967ee133d0de96729168a7bc2a15f45b0ea7ba63146c8484910799550f3"
+  },
+  "observations": [
+    {
+      "id": "first-candidate-episode",
+      "kind": "user-confirmation-and-numeric-runtime-samples",
+      "title": "Θάλασσες μας Χώρισαν",
+      "episode": "Season 1 episode 1",
+      "pictureAndSound": "User confirmed both.",
+      "video": {
+        "sampleCount": 20,
+        "firstMediaTimeSeconds": 1.9,
+        "lastMediaTimeSeconds": 39.7,
+        "firstDecodedFrames": 50,
+        "lastDecodedFrames": 996,
+        "width": 1920,
+        "height": 1080,
+        "readyState": 4,
+        "recordedMediaError": 0
+      },
+      "codecs": {
+        "video": "AVC",
+        "audio": "AAC"
+      },
+      "scopeLimit": "This episode produced no observed EME events in the first candidate; it does not establish protected-title coverage."
+    },
+    {
+      "id": "first-candidate-movie",
+      "kind": "user-confirmation-and-numeric-runtime-samples",
+      "title": "Τζαμάικα",
+      "pictureAndSound": "User confirmed normal playback.",
+      "video": {
+        "sampleCount": 9,
+        "firstMediaTimeSeconds": 1,
+        "lastMediaTimeSeconds": 17,
+        "firstDecodedFrames": 27,
+        "lastDecodedFrames": 427,
+        "width": 1920,
+        "height": 1080,
+        "readyState": 4,
+        "recordedMediaError": 0
+      },
+      "scopeLimit": "The displayed title and picture/sound result are user confirmation; the retained numeric sample window is 17 seconds, not a complete-film test."
+    },
+    {
+      "id": "second-candidate-isolated-episode",
+      "kind": "controlled-runtime-observation",
+      "title": "Θάλασσες μας Χώρισαν",
+      "episode": "Season 1 episode 1",
+      "video": {
+        "sampleCount": 25,
+        "firstMediaTimeSeconds": 1.2,
+        "lastMediaTimeSeconds": 49.2,
+        "firstDecodedFrames": 32,
+        "lastDecodedFrames": 1232,
+        "width": 1920,
+        "height": 1080,
+        "readyState": 4,
+        "recordedMediaError": 0
+      },
+      "audioOutput": "Muted in the isolated trial.",
+      "codecs": {
+        "video": "AVC",
+        "audio": "AAC"
+      },
+      "nativeRedirectOrigins": [
+        "https://ert-vod1.siliconweb.com",
+        "https://ert-vod4-new.siliconweb.com",
+        "https://new-mediaserve.siliconweb.com"
+      ],
+      "recordedMediaHttpSuccesses": 76,
+      "recordedHttpResponseErrors": 0,
+      "recordedMediaFailures": 0,
+      "manualPerTitleOriginListRequired": false,
+      "scopeLimit": "Observed native redirects matched the canonical/numbered pool. Learning a previously unknown origin was unit-tested, not observed against an unknown live CDN in this trial."
+    },
+    {
+      "id": "second-candidate-user-window",
+      "kind": "runtime-observation-and-user-confirmation",
+      "nativeRedirectOrigins": [
+        "https://ert-vod1.siliconweb.com",
+        "https://ert-vod3-new.siliconweb.com",
+        "https://new-mediaserve.siliconweb.com"
+      ],
+      "recordedMediaHttpSuccessesAtSnapshot": 26,
+      "recordedHttpResponseErrorsAtSnapshot": 0,
+      "mediaKeys": [
+        "createMediaKeys succeeded",
+        "setMediaKeys succeeded"
+      ],
+      "observedKeySystemFamily": "other",
+      "licenseTransport": "Successful HTTP NAGRA license transport was separately recorded in the live observer. No request/response body, license or authorization header is included.",
+      "scopeLimit": "No title-specific protected-playback or all-DRM claim is inferred from this observation.",
+      "userConfirmation": "User confirmed playback after deployment of the second candidate."
+    }
+  ],
+  "deliveryPolicy": {
+    "canonicalOrigins": [
+      "https://mediaserve.ert.gr",
+      "https://new-mediaserve.siliconweb.com",
+      "https://ert-ucdn.broadpeak-aas.com"
+    ],
+    "numberedPool": "Anchored ert-vod<number> or ert-vod<number>-new hosts under siliconweb.com.",
+    "scope": "HTTPS GET/HEAD/OPTIONS for media/XHR only, never scripts or navigation.",
+    "redirectLearning": "Actual HTTP 301/302/303/307/308 from an already approved media request may authorize an exact HTTPS public-DNS target origin for the same isolated host session.",
+    "bounds": {
+      "learnedOrigins": 32,
+      "redirectHops": 8,
+      "trackedActiveRequests": 256
+    },
+    "securityUnchanged": [
+      "Native TLS verification",
+      "Browser CORS",
+      "Chromium sandbox",
+      "Original service authorization"
+    ],
+    "claimBoundary": "Additional numbered hosts are transport-policy coverage, not playback results for those hosts or every catalog title."
+  },
+  "researchCandidateValidation": {
+    "focusedTestsPassed": 32,
+    "focusedTestsFailed": 0,
+    "coverage": [
+      "Delivery-family and origin/lookalike rejection",
+      "Redirect-chain, session isolation and bounded state",
+      "Codec/EME diagnostics retain fixed enums and bounded numbers only",
+      "Atomic report writes survive simulated ENOSPC without replacing the prior report"
+    ],
+    "publicSourceSuite": "Run the repository test suite separately; its result count may differ from this frozen research-candidate suite."
+  },
+  "measuredCandidateFiles": [
+    {
+      "name": "main.cjs",
+      "sha256": "1659de23445503d3bac86ec5069978c99d2e56e5abd79d1adcd2043420cf3c59",
+      "bytes": 16649
+    },
+    {
+      "name": "media-observer.cjs",
+      "sha256": "28a66f19a5efc929ea2c66f2ce6921590623f10170facce1ba2050fabf4af29f",
+      "bytes": 11207
+    },
+    {
+      "name": "media-policy.cjs",
+      "sha256": "628194424d1e7e0f0231915b894b6cb22cccce8aba1bcecce97534d369708f78",
+      "bytes": 3675
+    },
+    {
+      "name": "media-policy.test.cjs",
+      "sha256": "306b480c2e6fea5fffcd3619435b3eb38a9928057cf3ccf3722a646d36f923fd",
+      "bytes": 7093
+    },
+    {
+      "name": "playback-runtime.cjs",
+      "sha256": "685d12c8b97545d3023a967ca9deec67374ae0c3817c56de5476e93add10df4e",
+      "bytes": 8830
+    },
+    {
+      "name": "report-writer.cjs",
+      "sha256": "02b8d7c5cc85e3d4af702b9975460e48d6c313982de4d87e770dc23c4a3501aa",
+      "bytes": 1027
+    }
+  ],
+  "originalPublicArtifacts": [
+    {
+      "relativePath": "index.html",
+      "publicSource": "https://website.ertflix.opentv.com/lg/index.html",
+      "bytes": 7490,
+      "sha256": "e6227d8a33a8700bbe586188fba6f0c041111dc8181c0019af53f50fa74d0b6d"
+    },
+    {
+      "relativePath": "config.js",
+      "publicSource": "https://website.ertflix.opentv.com/lg/config.js",
+      "bytes": 177,
+      "sha256": "108f3555bbc8013946eb8cd4d7b74240c7ce2daf7307010b715246e0249dc553"
+    },
+    {
+      "relativePath": "app/service.min.js",
+      "publicSource": "https://website.ertflix.opentv.com/lg/app/service.min.js",
+      "bytes": 199722,
+      "sha256": "7a3f9ee71bb0f73b68ecb23d51266f1631cff4d9c9d40a988d6afb0b14bb8aae"
+    },
+    {
+      "relativePath": "assets/libs/ERT/NAGRA/shaka/arxPlayerShaka.js",
+      "publicSource": "https://website.ertflix.opentv.com/lg/assets/libs/ERT/NAGRA/shaka/arxPlayerShaka.js",
+      "bytes": 66557,
+      "sha256": "d1f4819ebef6e3c35e9237b43ded21778e3876b065bb6d4d954334c1625223fe"
+    },
+    {
+      "relativePath": "app/components/videoPlayer/ERT/videoPlayer.html",
+      "publicSource": "https://website.ertflix.opentv.com/lg/app/components/videoPlayer/ERT/videoPlayer.html",
+      "bytes": 6027,
+      "sha256": "dcbec9bff04f8913546ca853e730689f3b5ec653367a9aac70eea2da7b83c742"
+    }
+  ],
+  "staticPlayerEvidence": {
+    "parentEvidence": "ev_442d513907e63965bd6237cab38ed5334e8e5a2cac4515803496db3106cc4f08",
+    "summaryEvidence": "ev_ca18d244c198b9efe04cd6293a7b30dcd1368a05cae8cfc12b8ae58358d0ee56",
+    "scope": "one original public ArxPlayerShaka wrapper; graph partial; no source executed"
+  },
+  "notEstablished": [
+    "Every catalog title",
+    "Account login or persistence",
+    "Live channels",
+    "Complete menu/controller and subtitle behavior",
+    "Physical Steam Deck operation",
+    "Packaged preview reproducibility",
+    "All protected-title/key-system configurations"
+  ],
+  "publicationExclusions": [
+    "Provider source and IPKs",
+    "Runtime/CDM binaries",
+    "Profiles and sessions",
+    "Credentials, QR/link codes and authorization headers",
+    "Media/license bodies and raw diagnostics",
+    "Playback-video screenshots"
+  ]
+}

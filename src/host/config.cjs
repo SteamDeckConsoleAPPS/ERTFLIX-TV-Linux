@@ -10,6 +10,6 @@ module.exports=Object.freeze({
     "privacy-center.org"
   ],
   "compatibilityToken": null,
-  "previewScope": "catalog-ui",
-  "mediaPlaybackEnabled": false
+  "previewScope": "playback-preview",
+  "mediaPlaybackEnabled": true
 });
