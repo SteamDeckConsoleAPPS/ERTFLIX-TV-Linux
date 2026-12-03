@@ -66,6 +66,17 @@ python3 -m unittest discover -s tools -p 'test_*.py'
 
 Συνέχεια: αναπαραγωγή από καθαρή εγκατάσταση, έλεγχος σε πραγματικό Steam Deck, ζωντανά κανάλια και υπότιτλοι, κατόπιν πακετάρισμα downloadable preview.
 
+<!-- screenshots:start -->
+
+## Εικόνες εφαρμογής
+
+<table>
+<tr><td width="50%"><img src="docs/screenshots/ertflix-tv-home.png" alt="Η αυθεντική αρχική του ERTFLIX TV." width="480" /><br />Η αυθεντική αρχική του ERTFLIX TV.</td><td width="50%"><img src="docs/screenshots/ertflix-tv-details.png" alt="Πληροφορίες σειράς και επιλογή αναπαραγωγής επεισοδίου." width="480" /><br />Πληροφορίες σειράς και επιλογή αναπαραγωγής επεισοδίου.</td></tr>
+<tr><td width="50%"><img src="docs/screenshots/ertflix-tv-catalog.png" alt="Γραμμές καταλόγου με επιλεγμένη την Τζαμάικα." width="480" /><br />Γραμμές καταλόγου με επιλεγμένη την Τζαμάικα.</td><td width="50%"><img src="docs/screenshots/ertflix-tv-player.png" alt="Τα αυθεντικά χειριστήρια player στην αρχή του Spider-Man: Μέσα στο Αραχνοσύμπαν." width="480" /><br />Τα αυθεντικά χειριστήρια player στην αρχή του Spider-Man: Μέσα στο Αραχνοσύμπαν.</td></tr>
+</table>
+
+<!-- screenshots:end -->
+
 ## Credits και άδεια
 
 Ο host, τα εργαλεία και η τεκμηρίωση διατίθενται με [MIT license](LICENSE). Το ERTFLIX, η απομακρυσμένη διεπαφή και το περιεχόμενο ανήκουν στους αντίστοιχους δικαιούχους. Πρόκειται για ανεξάρτητο project διαλειτουργικότητας, όχι για επίσημη εφαρμογή της ΕΡΤ.

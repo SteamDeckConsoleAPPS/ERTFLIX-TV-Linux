@@ -66,6 +66,17 @@ Separate runtime observations and user confirmations establish the named playbac
 
 Next: replay playback from a clean portable installation, validate physical Steam Deck controls, test live channels and subtitles, then package a downloadable preview.
 
+<!-- screenshots:start -->
+
+## Screenshots
+
+<table>
+<tr><td width="50%"><img src="docs/screenshots/ertflix-tv-home.png" alt="Original ERTFLIX TV home." width="480" /><br />Original ERTFLIX TV home.</td><td width="50%"><img src="docs/screenshots/ertflix-tv-details.png" alt="Series details and episode playback controls." width="480" /><br />Series details and episode playback controls.</td></tr>
+<tr><td width="50%"><img src="docs/screenshots/ertflix-tv-catalog.png" alt="Catalog rows with Tzamaika selected." width="480" /><br />Catalog rows with Tzamaika selected.</td><td width="50%"><img src="docs/screenshots/ertflix-tv-player.png" alt="Original player controls during the opening of Spider-Man: Into the Spider-Verse." width="480" /><br />Original player controls during the opening of Spider-Man: Into the Spider-Verse.</td></tr>
+</table>
+
+<!-- screenshots:end -->
+
 ## Credits and license
 
 The host, tooling and documentation use the [MIT license](LICENSE). ERTFLIX, the remotely supplied interface and its content belong to their respective rightsholders. This is an independent interoperability project, not an official ERT application.
