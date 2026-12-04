@@ -1,81 +1,62 @@
 # ERTFLIX TV for Linux
 
-The original ERTFLIX television interface on Linux, with fullscreen viewing, controller navigation and a Steam Deck development target.
+The original ERTFLIX television interface with a Linux playback host and console-style navigation.
 
-**Playback preview · 0.1.0-preview.2.** Picture and sound have been confirmed for *Θάλασσες μας Χώρισαν* (season 1, episode 1) and *Τζαμάικα*. The checked research host delivered 1920 × 1080 AVC/AAC video. The portable source now includes the playback runtime and delivery policy used for those results; its integration has passed automated checks, while a fresh source-install playback replay and physical Steam Deck testing remain pending.
+**Working playback preview.** Picture and sound were confirmed for *Θάλασσες μας Χώρισαν* and *Τζαμάικα*. The tested Linux host delivered **1920×1080 AVC/AAC** video. The portable source includes its playback runtime and delivery policy.
 
-[Ελληνικά](README.el.md) · [Findings and limitations](docs/FINDINGS.md) · [Playback evidence](research/playback-2026-12-03.json)
+[Ελληνικά](README.el.md) · [All apps](https://github.com/SteamDeckConsoleAPPS) · [Releases](https://github.com/SteamDeckConsoleAPPS/ERTFLIX-TV-Linux/releases)
 
-![The original ERTFLIX TV home displayed on Linux](docs/screenshots/ertflix-tv-home.png)
+<!-- release-status:start -->
+**AppImage:** [Download 0.1.0-preview.2](https://github.com/SteamDeckConsoleAPPS/ERTFLIX-TV-Linux/releases/tag/v0.1.0-preview.2) for Linux x86_64. The release includes the image, build information, runtime-source notices and SHA-256 checksums. Package checks passed; physical Steam Deck playback remains a separate test.
+<!-- release-status:end -->
 
 ## Features
 
-- **Original TV interface:** the UI and catalog load from ERTFLIX over HTTPS and can receive service-side updates.
-- **Working playback integration:** the original HTML5/Shaka player runs with a pinned CastLabs Electron runtime and official Widevine component registration.
-- **Automatic delivery routing:** the host recognizes the ERT delivery pool and follows media redirects within its isolated session. Films do not need individual server entries.
-- **Console controls:** D-pad or left stick navigation, A to select, B to return where supported, and fullscreen startup in Steam Gaming Mode.
-- **Desktop layout:** keyboard and mouse support, a scalable 1280 × 720 logical interface, and fullscreen switching.
-- **Private local storage:** an application-specific profile, enabled Chromium sandbox, isolated renderer, and restricted navigation, popups and downloads.
-- **Resilient diagnostics:** failed diagnostic writes do not need to terminate playback; network diagnostics exclude authentication payloads and signed query values.
-
-The compatibility bridge handles unavailable television services asynchronously. It does not provide a television identity or claim hardware DRM capabilities. Provider application code, television packages, runtimes, CDMs and account data are not bundled in this repository.
-
-## Run from source
-
-Requirements: Linux x86_64, Node.js 22.12 or later, npm, Git, an X11/Xwayland or Wayland session, and the system libraries required by Electron.
-
-```sh
-npm ci
-npm start
-# Optional console-style startup:
-npm start -- --fullscreen
-```
-
-The start script prepares the pinned **CastLabs Electron 44.10.1+wvcus** runtime. First playback startup also prepares the official Widevine component and may restart the host once to register it. These downloads require a network connection.
-
-Chromium's sandbox stays enabled. If a distribution restricts unprivileged user namespaces, its installation must provide a compatible sandbox helper through `CHROME_DEVEL_SANDBOX`; the application does not modify system permissions or disable the sandbox.
-
-There is no AppImage release for this playback preview yet. The Steam Deck is a development target; this ERTFLIX build has not been verified on a physical Deck.
-
-## Controls
-
-| Input | Action |
-| --- | --- |
-| D-pad / left stick | Arrow navigation |
-| A | Enter / select |
-| B | Escape / back, where supported |
-| F11 | Toggle fullscreen |
-| F5 | Reload the original interface |
-| `--native-input` | Disable the added controller mapping |
-
-Privacy and account choices stay on the original service screens. The host does not make them automatically.
-
-Local data is stored in `$XDG_CONFIG_HOME/ertflix-tv-linux`, or `~/.config/ertflix-tv-linux` by default. Each installation creates its own profile.
-
-## Validation
-
-```sh
-npm test
-npm run check
-python3 -m unittest discover -s tools -p 'test_*.py'
-```
-
-The portable source has **54 passing Node tests** covering host boundaries, controller lifecycle, layout, runtime checks, component readiness, delivery routing and redirect limits. The offline source check does not contact ERTFLIX or establish playback readiness.
-
-Separate runtime observations and user confirmations establish the named playback results above. They do not establish that every catalog title, protected format, subtitle configuration or live channel works. The [evidence record](research/playback-2026-12-03.json) distinguishes source tests, isolated playback tests and user confirmations.
-
-Next: replay playback from a clean portable installation, validate physical Steam Deck controls, test live channels and subtitles, then package a downloadable preview.
-
-<!-- screenshots:start -->
+- Original remote TV interface and catalogue, with service-side updates.
+- Original HTML5/Shaka player with a pinned content-security runtime.
+- Delivery-pool routing and bounded redirects without individual server entries per film.
+- Keyboard, mouse and standard-controller navigation; Steam Gaming Mode fullscreen request.
+- Private application profile, renderer sandbox and diagnostics without signed media query values.
 
 ## Screenshots
 
 <table>
-<tr><td width="50%"><img src="docs/screenshots/ertflix-tv-home.png" alt="Original ERTFLIX TV home." width="480" /><br />Original ERTFLIX TV home.</td><td width="50%"><img src="docs/screenshots/ertflix-tv-details.png" alt="Series details and episode playback controls." width="480" /><br />Series details and episode playback controls.</td></tr>
-<tr><td width="50%"><img src="docs/screenshots/ertflix-tv-catalog.png" alt="Catalog rows with Tzamaika selected." width="480" /><br />Catalog rows with Tzamaika selected.</td><td width="50%"><img src="docs/screenshots/ertflix-tv-player.png" alt="Original player controls during the opening of Spider-Man: Into the Spider-Verse." width="480" /><br />Original player controls during the opening of Spider-Man: Into the Spider-Verse.</td></tr>
+<tr><td width="50%"><img src="docs/screenshots/ertflix-tv-home.png" alt="Original ERTFLIX TV Home." width="480" /><br />Original ERTFLIX TV Home.</td><td width="50%"><img src="docs/screenshots/ertflix-tv-details.png" alt="Series details and episode controls." width="480" /><br />Series details and episode controls.</td></tr>
+<tr><td width="50%"><img src="docs/screenshots/ertflix-tv-catalog.png" alt="Catalogue browsing with Τζαμάικα selected." width="480" /><br />Catalogue browsing with Τζαμάικα selected.</td><td width="50%"><img src="docs/screenshots/ertflix-tv-player.png" alt="Original player controls during a playback trial." width="480" /><br />Original player controls during a playback trial.</td></tr>
 </table>
 
-<!-- screenshots:end -->
+## Try on Steam Deck / Linux
+
+When a verified AppImage asset is available, make it executable and open it once in Desktop Mode. Add it to Steam as a native Linux non-Steam game, **without Proton**. Use the provider's ordinary sign-in screens. First setup needs internet access; some playback runtimes request one restart.
+
+If FUSE is unavailable, `--appimage-extract-and-run` is the fallback for supporting AppImages. Keep sandboxing enabled. Each app, build and handheld needs its own physical-device test; a development-PC playback result is a separate milestone.
+
+## Controls
+
+D-pad / left stick → arrows · A → Enter · B → Back where supported · F11 → fullscreen. Physical-controller behavior remains app/build dependent.
+
+## Validation and limits
+
+Named development playback tests do not establish every catalogue item, live channel, subtitle configuration or protected format. A clean packaged-install replay, long sessions and physical Steam Deck controls still need validation.
+
+[Findings](docs/FINDINGS.md) · [Playback evidence](research/playback-2026-12-03.json)
+
+<details>
+<summary>Source development</summary>
+
+Requires Node.js 22.12+, npm, Git and Electron desktop libraries.
+
+```sh
+npm ci
+npm test
+npm run check
+npm start
+npm start -- --fullscreen
+```
+
+The pinned runtime prepares its native playback component normally; first registration can require one process restart. The host does not change system sandbox permissions.
+
+</details>
 
 ## Credits and license
 
