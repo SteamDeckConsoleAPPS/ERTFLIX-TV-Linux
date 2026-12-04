@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=ERTFLIX TV for Linux
+Comment=Original ERTFLIX TV interface for Linux
+Exec=ertflix-tv-linux
+Icon=ertflix-tv-linux
+Categories=AudioVideo;Video;TV;
+Terminal=false
+StartupWMClass=ertflix-tv-linux

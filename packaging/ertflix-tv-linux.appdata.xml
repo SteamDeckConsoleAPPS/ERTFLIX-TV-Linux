@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.steamdeckconsoleapps.ERTFLIXTVLinux</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <developer id="io.github.steamdeckconsoleapps"><name>SteamDeckConsoleAPPS</name></developer>
+  <name>ERTFLIX TV for Linux</name>
+  <summary>Original television interface in an independent Linux host</summary>
+  <description><p>Loads the dynamically served television interface with private application storage and keyboard, mouse and standard controller input.</p><p>This preview needs physical Steam Deck testing. Service access, account requirements and content availability remain with the provider.</p></description>
+  <launchable type="desktop-id">org.steamdeckconsoleapps.ERTFLIXTVLinux.desktop</launchable>
+  <url type="homepage">https://github.com/SteamDeckConsoleAPPS</url>
+  <content_rating type="oars-1.1"/>
+</component>
